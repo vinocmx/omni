@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vinoc-omni"
+dynamic = ["version"]
+description = "Official Python SDK for the Vinoc Omni messaging API (SMS, numbers, lookups, verify, webhooks)."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [{ name = "Vinoc" }]
+keywords = ["vinoc", "omni", "sms", "messaging", "api", "sdk"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+]
+dependencies = [
+  "urllib3>=2.0.0,<3",
+  "pydantic>=2",
+  "python-dateutil>=2.8.2",
+  "typing-extensions>=4.7.1",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://omni.vinoc.mx"
+Documentation = "https://omni.vinoc.mx/docs"
+
+[tool.hatch.version]
+path = "src/vinoc_omni/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vinoc_omni"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/vinoc_omni", "README.md", "README.es-MX.md", "CHANGELOG.md", "tests", "examples"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"

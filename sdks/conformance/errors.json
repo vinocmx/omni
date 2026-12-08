@@ -1,0 +1,24 @@
+{
+  "description": "Shared error-mapping cases for every SDK. `class` is the canonical class name (spelled per language convention). Resolution order: code first (idempotency_*, insufficient_balance), then HTTP status. A body that is not the envelope maps by status with code `http_<status>`.",
+  "cases": [
+    { "status": 400, "body": {"error": {"code": "invalid_json", "message": "Body is not valid JSON."}}, "class": "BadRequestError", "code": "invalid_json" },
+    { "status": 400, "body": {"error": {"code": "idempotency_key_required", "message": "Idempotency-Key is required."}}, "class": "IdempotencyError", "code": "idempotency_key_required" },
+    { "status": 400, "body": {"error": {"code": "invalid_idempotency_key", "message": "Malformed key."}}, "class": "IdempotencyError", "code": "invalid_idempotency_key" },
+    { "status": 400, "body": {"error": {"code": "invalid_limit", "message": "limit must be between 1 and 200."}}, "class": "BadRequestError", "code": "invalid_limit" },
+    { "status": 401, "body": {"error": {"code": "unauthorized", "message": "Bad credentials."}}, "class": "AuthenticationError", "code": "unauthorized" },
+    { "status": 402, "body": {"error": {"code": "insufficient_balance", "message": "Balance is too low.", "details": {"top_up": {"currency": "MXN", "suggested_minor": 500000}}}}, "class": "InsufficientBalanceError", "code": "insufficient_balance", "top_up": {"currency": "MXN", "suggested_minor": 500000} },
+    { "status": 403, "body": {"error": {"code": "forbidden", "message": "Not allowed."}}, "class": "PermissionError", "code": "forbidden" },
+    { "status": 403, "body": {"error": {"code": "kyc_required", "message": "Verification needed."}}, "class": "PermissionError", "code": "kyc_required" },
+    { "status": 404, "body": {"error": {"code": "not_found", "message": "No such resource."}}, "class": "NotFoundError", "code": "not_found" },
+    { "status": 409, "body": {"error": {"code": "number_unavailable", "message": "Taken."}}, "class": "ConflictError", "code": "number_unavailable" },
+    { "status": 409, "body": {"error": {"code": "idempotency_in_progress", "message": "Still running."}}, "class": "IdempotencyError", "code": "idempotency_in_progress" },
+    { "status": 422, "body": {"error": {"code": "validation_error", "message": "Invalid fields.", "details": {"fields": {"to": "invalid_e164"}}}}, "class": "ValidationError", "code": "validation_error", "fields": {"to": "invalid_e164"} },
+    { "status": 422, "body": {"error": {"code": "idempotency_key_reuse", "message": "Key reused."}}, "class": "IdempotencyError", "code": "idempotency_key_reuse" },
+    { "status": 429, "headers": {"Retry-After": "7"}, "body": {"error": {"code": "rate_limited", "message": "Slow down."}}, "class": "RateLimitError", "code": "rate_limited", "retry_after": 7 },
+    { "status": 500, "body": {"error": {"code": "internal", "message": "Oops."}}, "class": "ServerError", "code": "internal" },
+    { "status": 503, "body": {"error": {"code": "upstream_unavailable", "message": "Try later."}}, "class": "ServerError", "code": "upstream_unavailable" },
+    { "status": 502, "raw_body": "<html>Bad Gateway</html>", "class": "ServerError", "code": "http_502" },
+    { "status": 418, "body": {"error": {"code": "teapot", "message": "I am a teapot."}}, "class": "ApiError", "code": "teapot" },
+    { "status": 404, "raw_body": "", "class": "NotFoundError", "code": "http_404" }
+  ]
+}

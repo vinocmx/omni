@@ -1,0 +1,5 @@
+# Generated/ is produced by `make sdk-dotnet` and rewritten on every regeneration: the compiler treats it as generated code
+# (no nullable or analyzer warnings), so TreatWarningsAsErrors only gates the hand-written files.
+[Generated/**.cs]
+generated_code = true
+dotnet_analyzer_diagnostic.severity = none

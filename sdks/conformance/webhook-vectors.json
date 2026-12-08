@@ -1,0 +1,207 @@
+{
+  "description": "Shared webhook signature test vectors for every SDK. `now` is the verifier clock (unix seconds), `tolerance` seconds. reason: expired | mismatch | malformed.",
+  "algorithm": "X-Vinoc-Signature: t=<unix>,v1=<hex HMAC-SHA256(secret, \"<t>.<raw body>\")>; several v1 allowed (secret rotation); constant-time compare; |now-t| <= tolerance",
+  "vectors": [
+    {
+      "name": "valid",
+      "secret": "whsec_test_0123456789abcdef0123456789abcdef01234567",
+      "body": "{\"schema\":1,\"message_id\":\"SM7Q2K9XW4LZ3\",\"account_id\":\"AC3F9D1B6E0A4C2\",\"status\":\"delivered\",\"error_code\":null,\"segments\":1,\"to\":\"+5215522222222\",\"from\":\"+5215511111111\",\"at\":\"2026-11-12T10:00:00Z\"}",
+      "now": 1731312010,
+      "tolerance": 300,
+      "header": "t=1731312000,v1=7e2c92c1c3dc3aec67ba3507e5c2db46c19d04fd8d111369d3c4bad6576dc407",
+      "valid": true
+    },
+    {
+      "name": "valid utf8 body",
+      "secret": "whsec_test_0123456789abcdef0123456789abcdef01234567",
+      "body": "{\"body\":\"Código: 123456 ñandú ✓\"}",
+      "now": 1731312010,
+      "tolerance": 300,
+      "header": "t=1731312000,v1=9ac024951636670bcea7db66c7940867a1591133fb037875e5d8b53b8167d5c8",
+      "valid": true
+    },
+    {
+      "name": "valid with spaces after commas",
+      "secret": "whsec_test_0123456789abcdef0123456789abcdef01234567",
+      "body": "{\"schema\":1,\"message_id\":\"SM7Q2K9XW4LZ3\",\"account_id\":\"AC3F9D1B6E0A4C2\",\"status\":\"delivered\",\"error_code\":null,\"segments\":1,\"to\":\"+5215522222222\",\"from\":\"+5215511111111\",\"at\":\"2026-11-12T10:00:00Z\"}",
+      "now": 1731312010,
+      "tolerance": 300,
+      "header": "t=1731312000, v1=7e2c92c1c3dc3aec67ba3507e5c2db46c19d04fd8d111369d3c4bad6576dc407",
+      "valid": true
+    },
+    {
+      "name": "valid during rotation (new first, previous second)",
+      "secret": "whsec_test_0123456789abcdef0123456789abcdef01234567",
+      "body": "{\"schema\":1,\"message_id\":\"SM7Q2K9XW4LZ3\",\"account_id\":\"AC3F9D1B6E0A4C2\",\"status\":\"delivered\",\"error_code\":null,\"segments\":1,\"to\":\"+5215522222222\",\"from\":\"+5215511111111\",\"at\":\"2026-11-12T10:00:00Z\"}",
+      "now": 1731312010,
+      "tolerance": 300,
+      "header": "t=1731312000,v1=7e2c92c1c3dc3aec67ba3507e5c2db46c19d04fd8d111369d3c4bad6576dc407,v1=4188000f241cba37b156a8582523db6b0939aa092b43c4a4adb3dcfd35f94e01",
+      "valid": true
+    },
+    {
+      "name": "valid during rotation (secret is the previous one)",
+      "secret": "whsec_test_0123456789abcdef0123456789abcdef01234567",
+      "body": "{\"schema\":1,\"message_id\":\"SM7Q2K9XW4LZ3\",\"account_id\":\"AC3F9D1B6E0A4C2\",\"status\":\"delivered\",\"error_code\":null,\"segments\":1,\"to\":\"+5215522222222\",\"from\":\"+5215511111111\",\"at\":\"2026-11-12T10:00:00Z\"}",
+      "now": 1731312010,
+      "tolerance": 300,
+      "header": "t=1731312000,v1=4188000f241cba37b156a8582523db6b0939aa092b43c4a4adb3dcfd35f94e01,v1=7e2c92c1c3dc3aec67ba3507e5c2db46c19d04fd8d111369d3c4bad6576dc407",
+      "valid": true
+    },
+    {
+      "name": "valid unknown extra fields are ignored",
+      "secret": "whsec_test_0123456789abcdef0123456789abcdef01234567",
+      "body": "{\"schema\":1,\"message_id\":\"SM7Q2K9XW4LZ3\",\"account_id\":\"AC3F9D1B6E0A4C2\",\"status\":\"delivered\",\"error_code\":null,\"segments\":1,\"to\":\"+5215522222222\",\"from\":\"+5215511111111\",\"at\":\"2026-11-12T10:00:00Z\"}",
+      "now": 1731312010,
+      "tolerance": 300,
+      "header": "t=1731312000,v0=abcd,v1=7e2c92c1c3dc3aec67ba3507e5c2db46c19d04fd8d111369d3c4bad6576dc407",
+      "valid": true
+    },
+    {
+      "name": "valid at the edge of the tolerance",
+      "secret": "whsec_test_0123456789abcdef0123456789abcdef01234567",
+      "body": "{\"schema\":1,\"message_id\":\"SM7Q2K9XW4LZ3\",\"account_id\":\"AC3F9D1B6E0A4C2\",\"status\":\"delivered\",\"error_code\":null,\"segments\":1,\"to\":\"+5215522222222\",\"from\":\"+5215511111111\",\"at\":\"2026-11-12T10:00:00Z\"}",
+      "now": 1731312300,
+      "tolerance": 300,
+      "header": "t=1731312000,v1=7e2c92c1c3dc3aec67ba3507e5c2db46c19d04fd8d111369d3c4bad6576dc407",
+      "valid": true
+    },
+    {
+      "name": "valid tolerance in the future",
+      "secret": "whsec_test_0123456789abcdef0123456789abcdef01234567",
+      "body": "{\"schema\":1,\"message_id\":\"SM7Q2K9XW4LZ3\",\"account_id\":\"AC3F9D1B6E0A4C2\",\"status\":\"delivered\",\"error_code\":null,\"segments\":1,\"to\":\"+5215522222222\",\"from\":\"+5215511111111\",\"at\":\"2026-11-12T10:00:00Z\"}",
+      "now": 1731311701,
+      "tolerance": 300,
+      "header": "t=1731312000,v1=7e2c92c1c3dc3aec67ba3507e5c2db46c19d04fd8d111369d3c4bad6576dc407",
+      "valid": true
+    },
+    {
+      "name": "expired",
+      "secret": "whsec_test_0123456789abcdef0123456789abcdef01234567",
+      "body": "{\"schema\":1,\"message_id\":\"SM7Q2K9XW4LZ3\",\"account_id\":\"AC3F9D1B6E0A4C2\",\"status\":\"delivered\",\"error_code\":null,\"segments\":1,\"to\":\"+5215522222222\",\"from\":\"+5215511111111\",\"at\":\"2026-11-12T10:00:00Z\"}",
+      "now": 1731312301,
+      "tolerance": 300,
+      "header": "t=1731312000,v1=7e2c92c1c3dc3aec67ba3507e5c2db46c19d04fd8d111369d3c4bad6576dc407",
+      "valid": false,
+      "reason": "expired"
+    },
+    {
+      "name": "too far in the future",
+      "secret": "whsec_test_0123456789abcdef0123456789abcdef01234567",
+      "body": "{\"schema\":1,\"message_id\":\"SM7Q2K9XW4LZ3\",\"account_id\":\"AC3F9D1B6E0A4C2\",\"status\":\"delivered\",\"error_code\":null,\"segments\":1,\"to\":\"+5215522222222\",\"from\":\"+5215511111111\",\"at\":\"2026-11-12T10:00:00Z\"}",
+      "now": 1731311699,
+      "tolerance": 300,
+      "header": "t=1731312000,v1=7e2c92c1c3dc3aec67ba3507e5c2db46c19d04fd8d111369d3c4bad6576dc407",
+      "valid": false,
+      "reason": "expired"
+    },
+    {
+      "name": "wrong secret",
+      "secret": "whsec_other",
+      "body": "{\"schema\":1,\"message_id\":\"SM7Q2K9XW4LZ3\",\"account_id\":\"AC3F9D1B6E0A4C2\",\"status\":\"delivered\",\"error_code\":null,\"segments\":1,\"to\":\"+5215522222222\",\"from\":\"+5215511111111\",\"at\":\"2026-11-12T10:00:00Z\"}",
+      "now": 1731312010,
+      "tolerance": 300,
+      "header": "t=1731312000,v1=7e2c92c1c3dc3aec67ba3507e5c2db46c19d04fd8d111369d3c4bad6576dc407",
+      "valid": false,
+      "reason": "mismatch"
+    },
+    {
+      "name": "tampered body",
+      "secret": "whsec_test_0123456789abcdef0123456789abcdef01234567",
+      "body": "{\"schema\":1,\"message_id\":\"SM7Q2K9XW4LZ3\",\"account_id\":\"AC3F9D1B6E0A4C2\",\"status\":\"failed\",\"error_code\":null,\"segments\":1,\"to\":\"+5215522222222\",\"from\":\"+5215511111111\",\"at\":\"2026-11-12T10:00:00Z\"}",
+      "now": 1731312010,
+      "tolerance": 300,
+      "header": "t=1731312000,v1=7e2c92c1c3dc3aec67ba3507e5c2db46c19d04fd8d111369d3c4bad6576dc407",
+      "valid": false,
+      "reason": "mismatch"
+    },
+    {
+      "name": "re-serialized body (extra space)",
+      "secret": "whsec_test_0123456789abcdef0123456789abcdef01234567",
+      "body": "{ \"schema\":1,\"message_id\":\"SM7Q2K9XW4LZ3\",\"account_id\":\"AC3F9D1B6E0A4C2\",\"status\":\"delivered\",\"error_code\":null,\"segments\":1,\"to\":\"+5215522222222\",\"from\":\"+5215511111111\",\"at\":\"2026-11-12T10:00:00Z\"}",
+      "now": 1731312010,
+      "tolerance": 300,
+      "header": "t=1731312000,v1=7e2c92c1c3dc3aec67ba3507e5c2db46c19d04fd8d111369d3c4bad6576dc407",
+      "valid": false,
+      "reason": "mismatch"
+    },
+    {
+      "name": "timestamp does not match signed one",
+      "secret": "whsec_test_0123456789abcdef0123456789abcdef01234567",
+      "body": "{\"schema\":1,\"message_id\":\"SM7Q2K9XW4LZ3\",\"account_id\":\"AC3F9D1B6E0A4C2\",\"status\":\"delivered\",\"error_code\":null,\"segments\":1,\"to\":\"+5215522222222\",\"from\":\"+5215511111111\",\"at\":\"2026-11-12T10:00:00Z\"}",
+      "now": 1731312010,
+      "tolerance": 300,
+      "header": "t=1731312005,v1=7e2c92c1c3dc3aec67ba3507e5c2db46c19d04fd8d111369d3c4bad6576dc407",
+      "valid": false,
+      "reason": "mismatch"
+    },
+    {
+      "name": "uppercase hex is accepted",
+      "secret": "whsec_test_0123456789abcdef0123456789abcdef01234567",
+      "body": "{\"schema\":1,\"message_id\":\"SM7Q2K9XW4LZ3\",\"account_id\":\"AC3F9D1B6E0A4C2\",\"status\":\"delivered\",\"error_code\":null,\"segments\":1,\"to\":\"+5215522222222\",\"from\":\"+5215511111111\",\"at\":\"2026-11-12T10:00:00Z\"}",
+      "now": 1731312010,
+      "tolerance": 300,
+      "header": "t=1731312000,v1=7E2C92C1C3DC3AEC67BA3507E5C2DB46C19D04FD8D111369D3C4BAD6576DC407",
+      "valid": true
+    },
+    {
+      "name": "missing t",
+      "secret": "whsec_test_0123456789abcdef0123456789abcdef01234567",
+      "body": "{\"schema\":1,\"message_id\":\"SM7Q2K9XW4LZ3\",\"account_id\":\"AC3F9D1B6E0A4C2\",\"status\":\"delivered\",\"error_code\":null,\"segments\":1,\"to\":\"+5215522222222\",\"from\":\"+5215511111111\",\"at\":\"2026-11-12T10:00:00Z\"}",
+      "now": 1731312010,
+      "tolerance": 300,
+      "header": "v1=7e2c92c1c3dc3aec67ba3507e5c2db46c19d04fd8d111369d3c4bad6576dc407",
+      "valid": false,
+      "reason": "malformed"
+    },
+    {
+      "name": "missing v1",
+      "secret": "whsec_test_0123456789abcdef0123456789abcdef01234567",
+      "body": "{\"schema\":1,\"message_id\":\"SM7Q2K9XW4LZ3\",\"account_id\":\"AC3F9D1B6E0A4C2\",\"status\":\"delivered\",\"error_code\":null,\"segments\":1,\"to\":\"+5215522222222\",\"from\":\"+5215511111111\",\"at\":\"2026-11-12T10:00:00Z\"}",
+      "now": 1731312010,
+      "tolerance": 300,
+      "header": "t=1731312000",
+      "valid": false,
+      "reason": "malformed"
+    },
+    {
+      "name": "non-numeric t",
+      "secret": "whsec_test_0123456789abcdef0123456789abcdef01234567",
+      "body": "{\"schema\":1,\"message_id\":\"SM7Q2K9XW4LZ3\",\"account_id\":\"AC3F9D1B6E0A4C2\",\"status\":\"delivered\",\"error_code\":null,\"segments\":1,\"to\":\"+5215522222222\",\"from\":\"+5215511111111\",\"at\":\"2026-11-12T10:00:00Z\"}",
+      "now": 1731312010,
+      "tolerance": 300,
+      "header": "t=abc,v1=7e2c92c1c3dc3aec67ba3507e5c2db46c19d04fd8d111369d3c4bad6576dc407",
+      "valid": false,
+      "reason": "malformed"
+    },
+    {
+      "name": "bad hex",
+      "secret": "whsec_test_0123456789abcdef0123456789abcdef01234567",
+      "body": "{\"schema\":1,\"message_id\":\"SM7Q2K9XW4LZ3\",\"account_id\":\"AC3F9D1B6E0A4C2\",\"status\":\"delivered\",\"error_code\":null,\"segments\":1,\"to\":\"+5215522222222\",\"from\":\"+5215511111111\",\"at\":\"2026-11-12T10:00:00Z\"}",
+      "now": 1731312010,
+      "tolerance": 300,
+      "header": "t=1731312000,v1=zz",
+      "valid": false,
+      "reason": "malformed"
+    },
+    {
+      "name": "garbage",
+      "secret": "whsec_test_0123456789abcdef0123456789abcdef01234567",
+      "body": "{\"schema\":1,\"message_id\":\"SM7Q2K9XW4LZ3\",\"account_id\":\"AC3F9D1B6E0A4C2\",\"status\":\"delivered\",\"error_code\":null,\"segments\":1,\"to\":\"+5215522222222\",\"from\":\"+5215511111111\",\"at\":\"2026-11-12T10:00:00Z\"}",
+      "now": 1731312010,
+      "tolerance": 300,
+      "header": "garbage",
+      "valid": false,
+      "reason": "malformed"
+    },
+    {
+      "name": "empty header",
+      "secret": "whsec_test_0123456789abcdef0123456789abcdef01234567",
+      "body": "{\"schema\":1,\"message_id\":\"SM7Q2K9XW4LZ3\",\"account_id\":\"AC3F9D1B6E0A4C2\",\"status\":\"delivered\",\"error_code\":null,\"segments\":1,\"to\":\"+5215522222222\",\"from\":\"+5215511111111\",\"at\":\"2026-11-12T10:00:00Z\"}",
+      "now": 1731312010,
+      "tolerance": 300,
+      "header": "",
+      "valid": false,
+      "reason": "malformed"
+    }
+  ]
+}

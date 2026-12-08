@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/Vinoc.Omni/Vinoc.Omni.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Shared cross-SDK vectors and the SDK version live outside dotnet/: copied next to the test assembly. -->
+    <Content Include="../../../conformance/errors.json" Link="shared/errors.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../../conformance/webhook-vectors.json" Link="shared/webhook-vectors.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../../VERSION" Link="shared/VERSION" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

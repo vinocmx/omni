@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>Vinoc.Omni</RootNamespace>
+    <AssemblyName>Vinoc.Omni</AssemblyName>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- Hand-written code is warning-clean; Generated/ is marked generated_code in .editorconfig so the compiler skips its nullable/analyzer noise. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- CS8669: the generator emits `string?` without a #nullable directive; Generated/ is regenerated, never edited. -->
+    <NoWarn>$(NoWarn);CS8669</NoWarn>
+
+    <!-- Package metadata. The version is sdks/VERSION (single source of truth for all six SDKs). -->
+    <PackageId>Vinoc.Omni</PackageId>
+    <Version>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../../../VERSION').Trim())</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Authors>Vinoc</Authors>
+    <Company>Vinoc</Company>
+    <Product>Vinoc Omni</Product>
+    <Description>Official .NET SDK for the Vinoc Omni API: SMS, numbers, lookups, verification and webhooks, with retries, idempotency, typed errors and pagination built in.</Description>
+    <PackageTags>vinoc;omni;sms;otp;messaging;voip;webhooks;sdk</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://omni.vinoc.mx</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/vinocmx/omni-sdk-dotnet</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="JsonSubTypes" Version="2.0.1" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="Polly" Version="8.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <None Include="../../CHANGELOG.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Vinoc.Omni.Tests" />
+  </ItemGroup>
+
+</Project>
