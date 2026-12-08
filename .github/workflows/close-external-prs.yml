@@ -1,0 +1,20 @@
+# Closes pull requests from people outside the vinocmx organization: this repository is a read-only release mirror.
+# Never checks out or runs pull-request code (pull_request_target with no checkout).
+name: Close external pull requests
+on:
+  pull_request_target:
+    types: [opened, reopened]
+permissions:
+  pull-requests: write
+jobs:
+  close:
+    if: ${{ !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association) }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Close with a note
+        run: gh pr close "$PR" --repo "$REPO" --comment "$MSG"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          MSG: "Thanks for your interest! This repository is a read-only release mirror, so pull requests are not accepted here. Please report bugs or requests as an issue in github.com/vinocmx/omni or through Vinoc support."
