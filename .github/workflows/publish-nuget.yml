@@ -1,0 +1,30 @@
+# Publishes the .NET SDK (Vinoc.Omni) to nuget.org with NuGet Trusted Publishing (OIDC): no API key is stored anywhere.
+# nuget.org trusted publishing policy: repository owner vinocmx, repository omni, workflow file publish-nuget.yml.
+# Runs on a release tag sdks/vX.Y.Z, or by hand (Actions -> Publish .NET SDK -> Run workflow) for the current main.
+name: Publish .NET SDK
+on:
+  push:
+    tags: ['sdks/v*']
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Test
+        run: dotnet test sdks/dotnet/Vinoc.Omni.sln -c Release
+      - name: Pack
+        run: dotnet pack sdks/dotnet/src/Vinoc.Omni -c Release -o out
+      - name: Log in to nuget.org (trusted publishing)
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_USER }}
+      - name: Push
+        run: dotnet nuget push "out/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
