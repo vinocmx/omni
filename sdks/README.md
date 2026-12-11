@@ -14,6 +14,7 @@ authentication, automatic retries with backoff, idempotency keys, typed errors, 
 | Java | [`java`](java) | `mx.vinoc:omni` | Maven / Gradle, see [`java`](java) |
 | Go | [`go`](go) | `github.com/vinocmx/omni/sdks/go` | `go get github.com/vinocmx/omni/sdks/go` |
 | .NET | [`dotnet`](dotnet) | `Vinoc.Omni` | `dotnet add package Vinoc.Omni` |
+| Rust | [`rust`](rust) | `vinoc-omni` | `cargo add vinoc-omni` |
 
 Each folder has its own README (English and Spanish), examples and changelog.
 
@@ -25,12 +26,12 @@ Each folder has its own README (English and Spanish), examples and changelog.
 
 ## Behaviour shared by all SDKs
 
-All six SDKs behave the same way; [`CONTRACT.md`](CONTRACT.md) describes it (retries, timeouts, errors, pagination,
+All seven SDKs behave the same way; [`CONTRACT.md`](CONTRACT.md) describes it (retries, timeouts, errors, pagination,
 idempotency, webhooks). The test vectors in [`conformance/`](conformance) keep them in line.
 
 ## Versions
 
-All six SDKs share one version (see [`VERSION`](VERSION)); its MAJOR.MINOR matches the API version they were built for.
+All seven SDKs share one version (see [`VERSION`](VERSION)); its MAJOR.MINOR matches the API version they were built for.
 Each SDK has a `CHANGELOG.md`.
 
 ## Support

@@ -57,7 +57,7 @@ Las credenciales nunca se imprimen: `String(client)`, `util.inspect` y el logger
 | `maxRetries` | `3` | `0` desactiva los reintentos |
 | `maxRetryDelay` | `30000` | ms, tope de cualquier espera |
 | `autoIdempotencyKey` | `true` | agrega llave a todo POST que no la traiga |
-| `userAgentSuffix` | | `vinoc-omni-node/1.3.0 MiApp/1.2` |
+| `userAgentSuffix` | | `vinoc-omni-node/1.4.0 MiApp/1.2` |
 | `logger` | | `(evento) => void`; sin secretos ni cuerpos |
 | `fetch` | `fetch` global | implementación propia |
 

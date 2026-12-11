@@ -1,6 +1,6 @@
 {
   "name": "@vinoc/omni",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Official Node.js/TypeScript SDK for the Vinoc Omni API (SMS, numbers, lookups, verify, webhooks).",
   "license": "MIT",
   "type": "module",

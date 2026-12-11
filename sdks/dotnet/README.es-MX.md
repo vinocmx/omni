@@ -60,7 +60,7 @@ la empresa, `ac`, de forma explícita). Las credenciales nunca se imprimen en `T
 | `MaxRetries` | 3 | reintentos después del primer intento; 0 los desactiva |
 | `MaxRetryDelay` | 30 s | tope de cada espera, incluido `Retry-After` |
 | `AutoIdempotencyKey` | true | agrega una llave a cada POST que no la tenga |
-| `UserAgentSuffix` | ninguno | `vinoc-omni-dotnet/1.3.0 MiApp/1.2` |
+| `UserAgentSuffix` | ninguno | `vinoc-omni-dotnet/1.4.0 MiApp/1.2` |
 | `Logger` | ninguno | resúmenes de una línea, nunca encabezados ni cuerpos |
 | `InnerHandler` | ninguno | proxy, certificados, pila propia |
 

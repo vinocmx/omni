@@ -60,7 +60,7 @@ Credentials are never printed: `String(client)`, `util.inspect` and the logger s
 | `maxRetries` | `3` | `0` disables retries |
 | `maxRetryDelay` | `30000` | ms cap on any delay |
 | `autoIdempotencyKey` | `true` | key on every POST that has none |
-| `userAgentSuffix` | | `vinoc-omni-node/1.3.0 MyApp/1.2` |
+| `userAgentSuffix` | | `vinoc-omni-node/1.4.0 MyApp/1.2` |
 | `logger` | | `(event) => void`; no secrets, no bodies |
 | `fetch` | global `fetch` | custom implementation |
 

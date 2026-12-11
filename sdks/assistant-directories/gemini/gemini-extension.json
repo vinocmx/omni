@@ -1,0 +1,11 @@
+{
+  "name": "vinoc-omni",
+  "version": "1.0.0",
+  "description": "Work with your Vinoc Omni business account: phone numbers, messages, calls, flows, campaigns, prices and reports.",
+  "mcpServers": {
+    "vinoc-omni": {
+      "httpUrl": "https://omni.vinoc.mx/mcp/store"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

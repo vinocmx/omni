@@ -1,0 +1,41 @@
+{
+  "server_url": "https://omni.vinoc.mx/mcp/store",
+  "slug": "vinoc-omni",
+  "categories": ["Communication", "Business"],
+  "documentation_url": "https://omni.vinoc.mx/docs/guides/ai-assistants/",
+  "privacy_policy_url": "https://omni.vinoc.mx/docs/legal/assistants/",
+  "terms_url": "https://omni.vinoc.mx/legal/terms",
+  "support_contact": "support@vinoc.mx",
+  "support_url": "https://omni.vinoc.mx/docs/support/",
+  "company_name": "Vinoc",
+  "company_website": "https://omni.vinoc.mx",
+  "icon": "../openai/assets/icon.png",
+  "allowed_link_uris": ["https://omni.vinoc.mx"],
+  "authentication": "Required: OAuth 2.1 with PKCE (S256), dynamic client registration, protected resource metadata at https://omni.vinoc.mx/.well-known/oauth-protected-resource/mcp/store",
+  "data_handling": "First-party API: every tool calls the Vinoc Omni public API of the user's own company. No personal health data, no sponsored content.",
+  "reads_or_writes": "Both: mostly reads; writes are limited to number routing and settings, flow drafts (never published), number groups, flow comments and marking voicemail as read. Nothing is paid.",
+  "en": {
+    "name": "Vinoc Omni",
+    "one_liner": "See and organize your business communications on Vinoc Omni: phone numbers, messages, calls, flows, campaigns, prices and reports.",
+    "description": "Vinoc Omni is a communications platform for businesses: phone numbers, SMS and messaging channels, voice calls, automated flows and campaigns.\n\nWith this connector Claude works with the Omni company you choose when you sign in, within the permissions you approve:\n\n- Phone numbers: list your numbers, see their settings and where incoming calls and messages go, change that routing and organize numbers in groups.\n- Messages and calls: read messages, conversations, call records, recordings and voicemail. Text written by third parties is marked as untrusted content.\n- Flows: prepare automated flows as drafts, validate them and simulate them without sending anything.\n- Campaigns: review campaigns, their results and analytics, and estimate a campaign before it runs.\n- Money and reports: balance, prices, cost estimates, statements, invoices and usage reports.\n\nThe connector does not buy numbers, send messages, place calls, start campaigns or publish flows, and it never shows API keys or passwords: those actions stay in the Omni console. Team email addresses are shown only in part. You can see and revoke the connection at any time in Account > Connected apps.",
+    "use_cases": [
+      "Check which numbers a company has and where their calls and messages go, and change that routing.",
+      "Read incoming messages and conversations, for example to summarize the day's customer messages.",
+      "Draft and simulate an automated reply or routing flow before a person publishes it in the console.",
+      "Estimate costs and review balance, statements and delivery reports."
+    ],
+    "prerequisites": "A Vinoc Omni account (https://omni.vinoc.mx) and a member role that allows the permissions you approve. The connector works only with companies you belong to."
+  },
+  "es": {
+    "name": "Vinoc Omni",
+    "one_liner": "Consulta y organiza las comunicaciones de tu negocio en Vinoc Omni: números, mensajes, llamadas, flujos, campañas, precios y reportes.",
+    "description": "Vinoc Omni es una plataforma de comunicaciones para empresas: números telefónicos, SMS y canales de mensajería, llamadas de voz, flujos automáticos y campañas.\n\nCon este conector Claude trabaja con la empresa de Omni que eliges al iniciar sesión y con los permisos que apruebas:\n\n- Números: consulta tus números, su configuración y a dónde llegan las llamadas y los mensajes, cambia ese enrutamiento y organiza los números en grupos.\n- Mensajes y llamadas: lee mensajes, conversaciones, registros de llamadas, grabaciones y buzón de voz. El texto escrito por terceros se marca como contenido no confiable.\n- Flujos: prepara flujos automáticos como borradores, valídalos y simúlalos sin enviar nada.\n- Campañas: revisa campañas, sus resultados y analítica, y estima una campaña antes de ejecutarla.\n- Dinero y reportes: saldo, precios, estimaciones de costo, estados de cuenta, facturas y reportes de uso.\n\nEl conector no compra números, no envía mensajes, no hace llamadas, no inicia campañas ni publica flujos, y nunca muestra claves de API ni contraseñas: esas acciones se hacen en la consola de Omni. Los correos del equipo se muestran solo en parte. Puedes ver y revocar la conexión en cualquier momento en Cuenta > Apps conectadas.",
+    "use_cases": [
+      "Consultar qué números tiene una empresa y a dónde van sus llamadas y mensajes, y cambiar ese enrutamiento.",
+      "Leer mensajes y conversaciones entrantes, por ejemplo para resumir los mensajes de clientes del día.",
+      "Preparar y simular un flujo de respuesta o de enrutamiento antes de que una persona lo publique en la consola.",
+      "Estimar costos y revisar saldo, estados de cuenta y reportes de entrega."
+    ],
+    "prerequisites": "Una cuenta de Vinoc Omni (https://omni.vinoc.mx) y un rol que permita los permisos que apruebas. El conector solo trabaja con empresas a las que perteneces."
+  }
+}

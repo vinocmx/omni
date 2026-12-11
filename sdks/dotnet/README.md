@@ -60,7 +60,7 @@ the company, `ac`, explicitly). Credentials are never printed by `ToString()` or
 | `MaxRetries` | 3 | retries after the first attempt; 0 disables |
 | `MaxRetryDelay` | 30 s | caps every delay, `Retry-After` included |
 | `AutoIdempotencyKey` | true | add a key to every POST without one |
-| `UserAgentSuffix` | none | `vinoc-omni-dotnet/1.3.0 MyApp/1.2` |
+| `UserAgentSuffix` | none | `vinoc-omni-dotnet/1.4.0 MyApp/1.2` |
 | `Logger` | none | one-line summaries, never headers or bodies |
 | `InnerHandler` | none | proxy, certificates, custom stack |
 

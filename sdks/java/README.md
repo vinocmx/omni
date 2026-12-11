@@ -15,14 +15,14 @@ Maven:
 <dependency>
   <groupId>mx.vinoc</groupId>
   <artifactId>omni</artifactId>
-  <version>1.3.0</version>
+  <version>1.4.0</version>
 </dependency>
 ```
 
 Gradle:
 
 ```groovy
-implementation 'mx.vinoc:omni:1.3.0'
+implementation 'mx.vinoc:omni:1.4.0'
 ```
 
 ## Quickstart
@@ -65,7 +65,7 @@ VinocClient.builder()
     .maxRetries(3)                      // 0 disables
     .maxRetryDelay(Duration.ofSeconds(30))
     .autoIdempotencyKey(true)
-    .userAgentSuffix("MyApp/1.2")       // vinoc-omni-java/1.3.0 MyApp/1.2
+    .userAgentSuffix("MyApp/1.2")       // vinoc-omni-java/1.4.0 MyApp/1.2
     .logger(System.out::println)        // method, path, status only: never credentials or bodies
     .httpClient(myOkHttpClient)         // proxy / TLS: the SDK derives from it
     .build();

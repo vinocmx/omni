@@ -3,6 +3,28 @@
 All notable changes to this package are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versioning: [SemVer](https://semver.org/) (MAJOR.MINOR follows the API spec; PATCH is SDK-only).
 
+## [Unreleased]
+
+## [1.4.0] - 2026-12-09
+
+### Added
+- Trunk inbound destinations: SIP trunks carry `inbound_targets` (at most 4 static addresses of the customer's PBX, each with `uri` host, port, transport `udp`, `tcp` or `tls`, and priority); calls to a number routed to the trunk go to them in priority order. Set on create and patch of a trunk; the `SipInboundTarget`, `SipInboundTargetIn` and `SipTargetTransport` models describe it. An empty list clears them.
+- Campaign funnels: `campaign_analytics_funnel` (`GET /companies/{AC}/campaigns/{CID}/analytics/funnel`) returns the funnel
+  of a campaign with the share and drop-off of every step (SMS: sent, delivered, clicked, replied, converted; voice: dialed,
+  answered, handed to the flow, converted); a step that is not measured is null, never zero. The `CampaignFunnelReport`,
+  `CampaignFunnelStep` and `CampaignConversionRule` models describe it.
+- Campaign charges: `campaign_analytics_costs` (`GET /companies/{AC}/campaigns/{CID}/analytics/costs`) and
+  `campaigns_analytics_costs` (`GET /companies/{AC}/campaign-analytics/costs`) return what a campaign (or all of them)
+  charged you in the window, as exact decimal strings, by channel, destination country and operator (`CampaignCharges`,
+  `CampaignChargeLine`, `CampaignMoney`).
+- A/B tests: `ab_test` on `Campaign`, `CampaignCreateBody` and `CampaignPatchBody` (2 to 4 variants, `CampaignAbTest`,
+  `CampaignAbVariant`); the funnel repeats per variant (`CampaignVariantFunnel`) and names a leader only with enough
+  recipients (`CampaignAbWinner`).
+- `flow_goals` (`GET /companies/{AC}/flow-goals`): how many executions of each flow reached each goal (the Goal
+  reached flow step), how many of them for a campaign recipient, the value per currency and the goal names in use.
+- The campaign funnel accepts `goal` to count one goal only; `conversion.goals` lists the goals reached and
+  `conversion.source` is `flow_goal` once a flow of the campaign reached one.
+
 ## [1.3.0] - 2026-11-30
 
 ### Changed

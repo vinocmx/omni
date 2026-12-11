@@ -15,14 +15,14 @@ Maven:
 <dependency>
   <groupId>mx.vinoc</groupId>
   <artifactId>omni</artifactId>
-  <version>1.3.0</version>
+  <version>1.4.0</version>
 </dependency>
 ```
 
 Gradle:
 
 ```groovy
-implementation 'mx.vinoc:omni:1.3.0'
+implementation 'mx.vinoc:omni:1.4.0'
 ```
 
 ## Inicio rapido
@@ -65,7 +65,7 @@ VinocClient.builder()
     .maxRetries(3)                      // 0 desactiva los reintentos
     .maxRetryDelay(Duration.ofSeconds(30))
     .autoIdempotencyKey(true)
-    .userAgentSuffix("MiApp/1.2")       // vinoc-omni-java/1.3.0 MiApp/1.2
+    .userAgentSuffix("MiApp/1.2")       // vinoc-omni-java/1.4.0 MiApp/1.2
     .logger(System.out::println)        // solo metodo, ruta y estado: nunca credenciales ni cuerpos
     .httpClient(miOkHttpClient)         // proxy / TLS: el SDK deriva de este cliente
     .build();

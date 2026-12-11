@@ -1,10 +1,14 @@
-# Hand-written layer contract (all six SDKs)
+# Hand-written layer contract (all seven SDKs)
 
 The generated code (`<lang>/.../generated`, never edited by hand) is a typed client for every operation in
 `openapi/omni-public.json`. The hand-written layer is the same small set of behaviours in every language, spelled the way that
 language's developers expect. This file is the contract; `conformance/` holds the shared test vectors.
 
 Names below are canonical; use the language's casing (`maxRetries` / `max_retries` / `MaxRetries`).
+
+Rust (added in 1.4): `Client`/`ClientBuilder` (`config()` is passed to every generated call, `raw`, `company_id`), a single `Error` enum with `ApiError` and
+`ErrorKind` for the classes below, `paginate` -> `Paginator`, `Webhook`, `Client::wait_for_message`/`wait_for_code`. Retries live in a `reqwest-middleware`
+layer under the generated calls; timeouts and errors are `Error::Timeout`/`Error::Connection`.
 
 ## Client
 
@@ -28,7 +32,7 @@ Names below are canonical; use the language's casing (`maxRetries` / `max_retrie
   (auth, retries, idempotency, user-agent, error mapping). It returns decoded JSON. It is the escape hatch for endpoints newer than the SDK and what
   the long-poll helper uses.
 * The version constant `SDK_VERSION` comes from `sdks/VERSION` (kept in the package manifest; a unit test asserts UA == `vinoc-omni-<lang>/<version>`).
-* User-Agent: exactly `vinoc-omni-<lang>/<version>` with `<lang>` in `node python php java go dotnet`.
+* User-Agent: exactly `vinoc-omni-<lang>/<version>` with `<lang>` in `node python php java go dotnet rust`.
 
 ## Retries (inside the transport, so generated calls get them for free)
 

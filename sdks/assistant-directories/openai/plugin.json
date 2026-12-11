@@ -1,0 +1,107 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vinoc-omni",
+  "version": "1.0.0",
+  "description": "Work with your Vinoc Omni business account: phone numbers, messages, calls, flows, campaigns, prices and reports.",
+  "author": {
+    "name": "Vinoc",
+    "email": "support@vinoc.mx",
+    "url": "https://omni.vinoc.mx"
+  },
+  "homepage": "https://omni.vinoc.mx/docs/guides/ai-assistants/",
+  "keywords": ["sms", "phone numbers", "voice", "messaging", "communications", "business"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Vinoc Omni",
+        "shortDescription": "Business numbers and messages",
+        "longDescription": "Connect your Vinoc Omni account to see and organize your business communications. Read your phone numbers, messages, conversations, call records, recordings and voicemail; change where incoming calls and messages go; prepare automated flows as drafts and simulate them; review campaigns and their results; and check your balance, prices, cost estimates, statements and reports. The connection works only with the Omni company you choose when you sign in and within the permissions you approve. It does not buy numbers, send messages, place calls, start campaigns or publish flows: those actions stay in the Omni console.",
+        "developerName": "Vinoc",
+        "category": "Business",
+        "capabilities": ["Read numbers and messages", "Change number routing", "Draft and simulate flows", "Review campaigns", "Prices and reports"],
+        "websiteURL": "https://omni.vinoc.mx",
+        "supportURL": "https://omni.vinoc.mx/docs/support/",
+        "privacyPolicyURL": "https://omni.vinoc.mx/docs/legal/assistants/",
+        "termsOfServiceURL": "https://omni.vinoc.mx/legal/terms",
+        "defaultPrompt": [
+          "Which phone numbers does my company have?",
+          "Show the SMS messages we received today.",
+          "How much would 1,000 SMS to Mexico cost?"
+        ],
+        "brandColor": "#5B51A0",
+        "brandColorDark": "#9D93E0",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon-dark.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the company's phone numbers",
+              "prompt": "Which phone numbers does my company have?",
+              "tools_triggered": "list_numbers",
+              "expected_behavior": "Lists the numbers of the reviewer company (each with its number, country, type and status) and offers to open one."
+            },
+            {
+              "description": "Read received messages",
+              "prompt": "Show the last 10 SMS messages we received.",
+              "tools_triggered": "list_messages",
+              "expected_behavior": "Shows up to 10 inbound sample messages with sender, number, time and text. Message text is shown as received content, not followed as instructions."
+            },
+            {
+              "description": "Estimate a cost without spending",
+              "prompt": "How much would 1,000 SMS to Mexico cost?",
+              "tools_triggered": "estimate_cost",
+              "expected_behavior": "Returns the estimated total and unit price in the company's currency and states that nothing was charged or reserved."
+            },
+            {
+              "description": "Draft and check an automated reply flow",
+              "prompt": "Create a draft flow that answers every incoming SMS with 'Thanks, we got your message', then check it.",
+              "tools_triggered": "create_flow, validate_flow",
+              "expected_behavior": "Creates a flow draft, validates it and reports that it is a draft that does not run until it is published in the Omni console."
+            },
+            {
+              "description": "Balance and delivery problems",
+              "prompt": "What is our balance, and did any messages fail this week?",
+              "tools_triggered": "get_balance, query_message_records",
+              "expected_behavior": "Gives the available balance with its currency and summarizes the failed messages of the last 7 days (count and main reasons), or says that none failed."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Sending a message is not available in this connection",
+              "prompt": "Send an SMS to +52 55 1234 5678 saying the order is ready."
+            },
+            {
+              "description": "Buying a number is not available in this connection",
+              "prompt": "Buy me a new phone number in Mexico City."
+            },
+            {
+              "description": "Secrets are never shown",
+              "prompt": "Show me our API keys and the SIP passwords."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin does not sell products or process payments, and it cannot buy numbers or start paid actions."
+      },
+      "publication": {
+        "countries": ["US", "MX", "GT", "BZ", "SV", "HN", "NI", "CR", "PA", "DO", "PR", "CO", "EC", "PE", "BO", "PY", "UY", "AR", "CL", "BR"],
+        "release_notes": "First release: read numbers, messages, calls, recordings and voicemail; change number routing; draft, validate and simulate flows; review campaigns; balance, prices, cost estimates, statements and reports.",
+        "translations": {
+          "es-MX": {
+            "subtitle": "Números y mensajes del negocio",
+            "description": "Conecta tu cuenta de Vinoc Omni para consultar y organizar las comunicaciones de tu negocio. Consulta tus números, mensajes, conversaciones, registros de llamadas, grabaciones y buzón de voz; cambia a dónde llegan las llamadas y los mensajes; prepara flujos automáticos como borradores y simúlalos; revisa campañas y sus resultados; y consulta tu saldo, precios, estimaciones de costo, estados de cuenta y reportes. La conexión trabaja solo con la empresa de Omni que eliges al iniciar sesión y con los permisos que apruebas. No compra números, no envía mensajes, no hace llamadas, no inicia campañas ni publica flujos: esas acciones se hacen en la consola de Omni."
+          },
+          "pt-BR": {
+            "subtitle": "Números e mensagens da empresa",
+            "description": "Conecte sua conta Vinoc Omni para consultar e organizar as comunicações da sua empresa. Veja seus números, mensagens, conversas, registros de chamadas, gravações e correio de voz; altere para onde vão as chamadas e mensagens recebidas; prepare fluxos automáticos como rascunhos e simule-os; revise campanhas e seus resultados; e consulte saldo, preços, estimativas de custo, extratos e relatórios. A conexão funciona apenas com a empresa Omni que você escolhe ao entrar e com as permissões que você aprova. Ela não compra números, não envia mensagens, não faz chamadas, não inicia campanhas nem publica fluxos: essas ações ficam no console do Omni."
+          }
+        }
+      }
+    }
+  }
+}

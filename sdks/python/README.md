@@ -59,7 +59,7 @@ still take the company (`ac`) explicitly.
 | `max_retries` | 3 (0 disables) |
 | `max_retry_delay` | 30 s |
 | `auto_idempotency_key` | `True` |
-| `user_agent_suffix` | none (`vinoc-omni-python/1.3.0 MyApp/1.2`) |
+| `user_agent_suffix` | none (`vinoc-omni-python/1.4.0 MyApp/1.2`) |
 | `logger` | none: a `logging.Logger` or a callable receiving a dict; Authorization and bodies are never logged |
 | `verify_ssl`, `proxy` | `True`, none |
 

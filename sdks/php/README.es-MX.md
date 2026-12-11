@@ -63,7 +63,7 @@ lee `VINOC_KEY_SID` y `VINOC_KEY_SECRET`.
 | `maxRetries` | 3 | `0` desactiva los reintentos |
 | `maxRetryDelay` | 30 | segundos, tope de cualquier espera |
 | `autoIdempotencyKey` | true | agrega `Idempotency-Key` a cada POST |
-| `appName` / `userAgentSuffix` | ninguno | `vinoc-omni-php/1.3.0 MiApp/1.2` |
+| `appName` / `userAgentSuffix` | ninguno | `vinoc-omni-php/1.4.0 MiApp/1.2` |
 | `logger` | ninguno | `callable(string $message, array $context)` u objeto con `debug()` (PSR-3); nunca se registran `Authorization` ni cuerpos |
 | `sleeper`, `jitter`, `handler` | | espera, jitter y handler base de Guzzle inyectables (pruebas) |
 

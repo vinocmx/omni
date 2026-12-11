@@ -9,11 +9,11 @@ Requires Go 1.23 or newer. The only dependency besides the standard library is `
 ## Install
 
 ```sh
-go get github.com/vinocmx/omni/sdks/go@v1.3.0
+go get github.com/vinocmx/omni/sdks/go@v1.4.0
 ```
 
 This module lives in the `sdks/go` subdirectory of the repository, so its release tags are `sdks/go/vX.Y.Z`
-(for example `sdks/go/v1.3.0`); `go get ...@v1.3.0` resolves them for you.
+(for example `sdks/go/v1.4.0`); `go get ...@v1.4.0` resolves them for you.
 
 ```go
 import (
@@ -76,7 +76,7 @@ never appear in `fmt` output of the client or its options, in errors or in logs.
 | `WithMaxRetries(n)` (0 disables) | 3 | |
 | `WithMaxRetryDelay(d)` | 30 s | |
 | `WithAutoIdempotencyKey(bool)` | true | |
-| `WithUserAgentSuffix("MyApp/1.2")` | `vinoc-omni-go/1.3.0 MyApp/1.2` | |
+| `WithUserAgentSuffix("MyApp/1.2")` | `vinoc-omni-go/1.4.0 MyApp/1.2` | |
 | `WithHTTPClient(hc)` (proxy, TLS, tracing underneath) | | |
 | `WithLogger(*slog.Logger)` debug logs without secrets, headers or bodies | off | |
 

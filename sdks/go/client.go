@@ -117,7 +117,7 @@ func WithHTTPClient(hc *http.Client) Option { return func(c *config) { c.httpCli
 // strings and bodies are never logged.
 func WithLogger(l *slog.Logger) Option { return func(c *config) { c.logger = l } }
 
-// WithUserAgentSuffix appends an application name: "vinoc-omni-go/1.3.0 MyApp/1.2".
+// WithUserAgentSuffix appends an application name: "vinoc-omni-go/1.4.0 MyApp/1.2".
 func WithUserAgentSuffix(s string) Option { return func(c *config) { c.uaSuffix = s } }
 
 // WithAutoIdempotencyKey turns the automatic Idempotency-Key on POSTs on (default) or off.

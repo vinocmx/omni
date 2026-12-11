@@ -10,11 +10,11 @@ Requiere Go 1.23 o superior. Además de la biblioteca estándar solo depende de 
 ## Instalación
 
 ```sh
-go get github.com/vinocmx/omni/sdks/go@v1.3.0
+go get github.com/vinocmx/omni/sdks/go@v1.4.0
 ```
 
 Este módulo vive en el subdirectorio `sdks/go` del repositorio, por eso sus tags de versión son `sdks/go/vX.Y.Z`
-(por ejemplo `sdks/go/v1.3.0`); `go get ...@v1.3.0` los resuelve por ti.
+(por ejemplo `sdks/go/v1.4.0`); `go get ...@v1.4.0` los resuelve por ti.
 
 ```go
 import (
@@ -77,7 +77,7 @@ de redirección) y no aparecen al imprimir el cliente o sus opciones, ni en erro
 | `WithMaxRetries(n)` (0 desactiva) | 3 | |
 | `WithMaxRetryDelay(d)` | 30 s | |
 | `WithAutoIdempotencyKey(bool)` | true | |
-| `WithUserAgentSuffix("MiApp/1.2")` | `vinoc-omni-go/1.3.0 MiApp/1.2` | |
+| `WithUserAgentSuffix("MiApp/1.2")` | `vinoc-omni-go/1.4.0 MiApp/1.2` | |
 | `WithHTTPClient(hc)` (proxy, TLS, trazas por debajo) | | |
 | `WithLogger(*slog.Logger)` logs de depuración sin secretos, encabezados ni cuerpos | apagado | |
 

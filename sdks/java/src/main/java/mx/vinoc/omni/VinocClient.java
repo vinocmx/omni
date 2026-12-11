@@ -282,7 +282,7 @@ public final class VinocClient implements AutoCloseable {
       return this;
     }
 
-    /** Appended to the User-Agent: {@code vinoc-omni-java/1.3.0 MyApp/1.2}. */
+    /** Appended to the User-Agent: {@code vinoc-omni-java/1.4.0 MyApp/1.2}. */
     public Builder userAgentSuffix(String suffix) {
       this.userAgentSuffix = suffix;
       return this;

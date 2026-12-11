@@ -63,7 +63,7 @@ Pass exactly one of `apiKey` (`['sid' => ..., 'secret' => ...]`, HTTP Basic) or 
 | `maxRetries` | 3 | `0` disables retries |
 | `maxRetryDelay` | 30 | seconds, cap for any wait |
 | `autoIdempotencyKey` | true | add an `Idempotency-Key` to every POST |
-| `appName` / `userAgentSuffix` | none | `vinoc-omni-php/1.3.0 MyApp/1.2` |
+| `appName` / `userAgentSuffix` | none | `vinoc-omni-php/1.4.0 MyApp/1.2` |
 | `logger` | none | `callable(string $message, array $context)` or an object with `debug()` (PSR-3); `Authorization` and bodies are never logged |
 | `sleeper`, `jitter`, `handler` | | injectable sleep / jitter / Guzzle base handler (tests) |
 

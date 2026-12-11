@@ -57,7 +57,7 @@ Pasa exactamente uno: `api_key` o `bearer_token`. `VINOC_COMPANY_ID` se expone c
 | `max_retries` | 3 (0 lo desactiva) |
 | `max_retry_delay` | 30 s |
 | `auto_idempotency_key` | `True` |
-| `user_agent_suffix` | ninguno (`vinoc-omni-python/1.3.0 MiApp/1.2`) |
+| `user_agent_suffix` | ninguno (`vinoc-omni-python/1.4.0 MiApp/1.2`) |
 | `logger` | ninguno: un `logging.Logger` o una función que recibe un dict; nunca registra Authorization ni cuerpos |
 | `verify_ssl`, `proxy` | `True`, ninguno |
 

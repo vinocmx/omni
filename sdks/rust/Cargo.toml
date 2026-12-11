@@ -1,0 +1,54 @@
+[package]
+name = "vinoc-omni"
+version = "1.4.0"
+edition = "2021"
+description = "Official Rust SDK for the Vinoc Omni messaging API (SMS, numbers, lookups, verify, flows, webhooks)."
+readme = "README.md"
+license = "MIT"
+authors = ["Vinoc"]
+homepage = "https://omni.vinoc.mx"
+documentation = "https://docs.rs/vinoc-omni"
+repository = "https://github.com/vinocmx/omni"
+keywords = ["vinoc", "omni", "sms", "messaging", "api"]
+categories = ["api-bindings", "web-programming::http-client"]
+exclude = ["tests/", "test.sh", "samples.sh", "examples/", "Cargo.lock"]
+
+[lib]
+name = "vinoc_omni"
+path = "src/lib.rs"
+
+[features]
+default = ["rustls"]
+# TLS backend of the HTTP client: exactly one of these. rustls needs no system library; native-tls uses the platform's.
+rustls = ["reqwest/rustls"]
+native-tls = ["reqwest/native-tls"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_with = { version = "3", default-features = false, features = ["base64", "std", "macros"] }
+serde_repr = "0.1"
+url = "2"
+uuid = { version = "1", features = ["serde", "v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+tokio = { version = "1", features = ["fs", "time", "sync"] }
+tokio-util = { version = "0.7", features = ["codec"] }
+reqwest = { version = "0.13", default-features = false, features = ["json", "multipart", "stream", "query", "form"] }
+reqwest-middleware = { version = "0.5", features = ["json", "multipart", "query", "form"] }
+anyhow = "1"
+async-trait = "0.1"
+http = "1"
+base64 = "0.22"
+hmac = "0.12"
+sha2 = "0.10"
+subtle = "2"
+hex = "0.4"
+rand = "0.8"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+futures-core = "0.3"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "io-util", "time", "sync"] }
+
+[package.metadata.docs.rs]
+all-features = false
